@@ -3,7 +3,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-change-this-before-production-chill-beans'
 DEBUG = True
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    'chill-the-beans-4.onrender.com',]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
