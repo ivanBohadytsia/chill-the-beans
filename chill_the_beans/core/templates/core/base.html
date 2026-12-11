@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chill The Beans — coffee, good food and good energy. Find your local store and explore our menu.">
+  <meta name="theme-color" content="#174c3e">
+  <title>{% block title %}Chill The Beans | Coffee House{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+  <div class="announcement">GOOD COFFEE. GOOD MOOD. GOOD PEOPLE. <span>✳</span> MADE TO BRIGHTEN YOUR DAY</div>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="Chill The Beans home"><span class="brand-script">Chill the Beans</span><small>COFFEE HOUSE</small></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav">
+      <a href="{% url 'home' %}">Home</a><a href="{% url 'menu' %}">Our Menu</a><a href="{% url 'locations' %}">Our Locations</a><a href="{% url 'about' %}">About Us</a><a href="{% url 'contact' %}">Contact</a>
+    </nav>
+    <a class="header-cta" href="{% url 'menu' %}">Explore menu <span>↗</span></a>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="footer">
+    <div class="footer-top"><div><a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-script">Chill the Beans</span><small>COFFEE HOUSE</small></a><p class="footer-note">A little coffee. A little kindness.<br>A whole lot of good energy.</p></div>
+      <div class="footer-links"><span class="eyebrow">EXPLORE</span><a href="{% url 'menu' %}">Our Menu</a><a href="{% url 'locations' %}">Our Locations</a><a href="{% url 'about' %}">Our Story</a><a href="{% url 'contact' %}">Contact</a></div>
+      <div class="footer-links"><span class="eyebrow">SAY HELLO</span>{% if site_settings and site_settings.instagram_url %}<a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener">Instagram ↗</a>{% else %}<a href="https://www.instagram.com/chilldbeans/" target="_blank" rel="noopener">Instagram ↗</a>{% endif %}{% if site_settings and site_settings.email %}<a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a>{% endif %}</div>
+    </div><div class="footer-bottom"><span>© {% now "Y" %} Chill The Beans</span><span>GOOD THINGS BREW HERE ☕</span></div>
+  </footer>
+  <script src="{% static 'core/js/site.js' %}"></script>
+</body></html>

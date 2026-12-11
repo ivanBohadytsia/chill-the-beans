@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% block title %}Our Menu | Chill The Beans{% endblock %}
+{% block content %}
+<section class="page-hero menu-hero"><span class="eyebrow">GOOD THINGS, FRESHLY MADE</span><h1>A menu for<br><em>every mood.</em></h1><p>Find your favourites, try something new, and make your moment a little brighter.</p><div class="page-hero-doodle">☕</div></section>
+<section class="menu-page section-pad" id="all">
+  {% if categories %}
+    <div class="category-nav"><a href="#all">All</a>{% for category in categories %}<a href="#{{ category.slug }}">{{ category.name }}</a>{% endfor %}</div>
+    {% for category in categories %}<section class="menu-category" id="{{ category.slug }}"><div class="category-title"><span class="eyebrow">THE GOOD STUFF</span><h2>{{ category.name }}</h2></div><div class="menu-grid">{% for item in category.items.all %}{% if item.is_available %}<article class="menu-card"><div class="menu-card-image">{% if item.photo %}<img src="{{ item.photo.url }}" alt="{{ item.name }}">{% else %}<div class="image-placeholder">☕<span>MADE WITH LOVE</span></div>{% endif %}</div><div class="menu-card-info"><div><h3>{{ item.name }}</h3>{% if item.description %}<p>{{ item.description }}</p>{% endif %}</div>{% if item.price %}<strong>€{{ item.price|floatformat:2 }}</strong>{% endif %}</div></article>{% endif %}{% empty %}<p class="empty-note">Our team is updating this section. Check back soon.</p>{% endfor %}</div></section>{% endfor %}
+  {% else %}
+    <div class="menu-notice"><span class="eyebrow">A LITTLE PREVIEW</span><h2>Good things are<br><em>brewing.</em></h2><p>Our menu is being prepared. Here’s a first taste of what you’ll find at Chill The Beans.</p></div>
+    <div class="menu-category"><div class="category-title"><span class="eyebrow">01 / THE CLASSICS</span><h2>Coffee & Tea</h2></div><div class="simple-menu">{% for name,price in coffee_items %}<div><span>{{ name }}</span><strong>{{ price }}</strong></div>{% endfor %}</div></div>
+    <div class="menu-category"><div class="category-title"><span class="eyebrow">02 / MADE FOR A HUNGRY DAY</span><h2>Sandwiches</h2></div><div class="simple-menu">{% for name,price in sandwich_items %}<div><span>{{ name }}</span><strong>{{ price }}</strong></div>{% endfor %}</div></div>
+    <p class="menu-footnote">Menu items and prices shown are a preliminary reference from supplied menu imagery and should be confirmed by the team before publication.</p>
+  {% endif %}
+</section>
+{% endblock %}

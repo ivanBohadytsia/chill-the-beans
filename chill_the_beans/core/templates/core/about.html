@@ -1,0 +1,7 @@
+{% extends 'core/base.html' %}
+{% block title %}Our Story | Chill The Beans{% endblock %}
+{% block content %}
+<section class="page-hero about-hero"><span class="eyebrow">MORE THAN JUST A CUP</span><h1>Good coffee.<br><em>Good company.</em></h1><p>We believe the best moments are often the simplest ones.</p></section>
+<section class="about-story section-pad"><div class="about-stamp">✳<span>THE CHILL<br>THE BEANS WAY</span></div><div><span class="eyebrow">A LITTLE ABOUT US</span><h2>A place to slow down<br>and <em>feel good.</em></h2><p>{% if site_settings and site_settings.brand_story %}{{ site_settings.brand_story|linebreaksbr }}{% else %}Chill The Beans is a coffee house built around good coffee, friendly faces and the little moments that make a day. We’re putting together our full story — check back soon to get to know us a little better.{% endif %}</p></div></section>
+<section class="about-colour"><span>COME AS YOU ARE.</span><strong>LEAVE A LITTLE HAPPIER. ✳</strong></section>
+{% endblock %}

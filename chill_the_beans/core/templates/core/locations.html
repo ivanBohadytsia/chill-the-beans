@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+{% block title %}Our Locations | Chill The Beans{% endblock %}
+{% block content %}
+<section class="page-hero locations-hero"><span class="eyebrow">YOUR LOCAL HAPPY PLACE</span><h1>Find your<br><em>kind of chill.</em></h1><p>Five friendly places to pause, sip something lovely and make yourself at home.</p></section>
+<section class="locations-page section-pad">
+{% if locations %}<div class="stores-grid">{% for location in locations %}<article class="store-card reveal"><div class="store-photo">{% if location.photo %}<img src="{{ location.photo.url }}" alt="{{ location.name }}">{% else %}<div class="image-placeholder">✳<span>SEE YOU SOON</span></div>{% endif %}<span class="store-number">0{{ forloop.counter }}</span></div><div class="store-info"><h2>{{ location.name }}</h2>{% if location.address %}<p>{{ location.address }}</p>{% endif %}{% if location.hours %}<p class="store-hours">{{ location.hours|linebreaksbr }}</p>{% endif %}{% if location.map_url %}<a class="text-link" href="{{ location.map_url }}" target="_blank" rel="noopener">Get directions ↗</a>{% else %}<span class="pending-note">Directions coming soon</span>{% endif %}</div></article>{% endfor %}</div>
+{% else %}<div class="stores-grid"><article class="store-card reveal"><div class="store-photo"><div class="image-placeholder">✳<span>CHARLEVILLE</span></div><span class="store-number">01</span></div><div class="store-info"><h2>Charleville Store</h2><p>54 Main St, Rathgoggan Middle, Charleville</p><span class="pending-note">Opening hours & directions to be confirmed</span></div></article>{% for name in fallback_locations %}<article class="store-card reveal"><div class="store-photo"><div class="image-placeholder">✳<span>YOUR LOCAL COFFEE SPOT</span></div><span class="store-number">0{{ forloop.counter|add:1 }}</span></div><div class="store-info"><h2>{{ name }}</h2><span class="pending-note">Address, opening hours & directions to be confirmed</span></div></article>{% endfor %}</div>{% endif %}
+<p class="menu-footnote">Store details will be updated once all addresses and opening hours have been confirmed.</p>
+</section>
+{% endblock %}
